@@ -66,4 +66,5 @@ fish_add_path $HOME/.local/bin
 if status is-interactive
     mise activate fish | source
     atuin init fish | source
+    starship init fish | source
 end
