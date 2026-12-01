@@ -1,22 +1,17 @@
 ### Dotfiles  ###
 
-vim/.vim/plugged
-vim/.vim/tmp
-vim/.vim/coc/extensions/*
-vim/.vim/.netrwhist
+# fish: machine-local state and fisher-managed files
+fish/.config/
+fish/conf.d/
+fish/functions/
+fish/completions/
+fish/fish_variables
+fish/fishd.tmp*
 
-neovim/.config/nvim/plugin/packer_compiled.lua
+# neovim
+neovim/plugin/packer_compiled.lua
 
-.cfg
 temp/
-
-fish/.config/fish/conf.d/*
-fish/.config/fish/functions/
-fish/.config/fish/fish_variables
-fish/.config/fish/fishd.tmp*
-
-ncmpcpp/.config/mpd/*
-!ncmpcpp/.config/mpd/mpd.conf
 
 
 
@@ -62,3 +57,4 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+.cfg

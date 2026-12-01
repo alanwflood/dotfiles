@@ -20,8 +20,5 @@ Additionally in Firefox 69+ go to about:config and set toolkit.legacyUserProfile
 
 /* Hide horizontal tab toolbar */
 #TabsToolbar {
-    visibility:collapse!important;
+  visibility: collapse !important;
 }
-
-/* Hide "Tree Style Tabs" sidebar header */
-#sidebar-box[sidebarcommand="treestyletab_piro_sakura_ne_jp-sidebar-action"] #sidebar-header {

@@ -3,8 +3,12 @@ set -Ux EDITOR nvim
 set -Ux VISUAL nvim
 set -x LANG en_UK.UTF-8
 
+set -Ux CLAUDE_CODE_SSE_PORT 12345
+set -Ux ENABLE_IDE_INTEGRATION true
+
 # Source General Aliases
 source $HOME/.config/fish/aliases.shared.fish
+test -f $HOME/.config/fish/aliases.gong.fish; and source $HOME/.config/fish/aliases.gong.fish
 
 function fish_greeting
     if type -q fortune
@@ -13,14 +17,9 @@ function fish_greeting
     end
 end
 
-
 # Per OS Setup
 switch (uname)
     case Darwin # OSX
-        # I rarely use ruby on work machines anymore
-        # source /usr/local/share/chruby/chruby.fish
-        # source /usr/local/share/chruby/auto.fish
-
         source $HOME/.config/fish/aliases.mac.fish
 
         set -gx ANDROID_HOME $HOME/Library/Android/sdk
@@ -41,47 +40,8 @@ switch (uname)
         set -Ux npm_config_prefix $HOME/.local/npm-global
 end
 
-# Ruby Gems path
-set -gx PATH $PATH (ruby -e 'print Gem.user_dir')/bin
-# Rust Cargo path
-set -gx PATH $PATH $HOME/.cargo/bin
-# doom-emacs commands path
-set -gx PATH $PATH $HOME/.emacs.d/bin
-# Volta node manager path
-set -gx VOLTA_HOME "$HOME/.volta"
-set -Ux VOLTA_FEATURE_PNPM 1
-set -gx PATH "$VOLTA_HOME/bin" $PATH
-# thefuck integration
-if type -q thefuck
-    thefuck --alias | source
-end
-
 if type -q zoxide
     zoxide init fish | source
-end
-
-set -g theme_nerd_fonts yes
-set -g theme_display_date no
-set -g theme_color_scheme gruvbox
-
-# NNN Settings
-alias nnn="nnn -e"
-set -Ux NNN_USE_EDITOR 1
-set -Ux NNN_TRASH 1
-set -Ux NNN_PLUG "p:rsynccp"
-
-# Compatability for vterm inside emacs
-function vterm_printf
-    if [ -n "$TMUX" ]
-        # tell tmux to pass the escape sequences through
-        # (Source: http://permalink.gmane.org/gmane.comp.terminal-emulators.tmux.user/1324)
-        printf "\ePtmux;\e\e]%s\007\e\\ " "$argv"
-    else if string match -q -- "screen*" "$TERM"
-        # GNU screen (screen, screen-256color, screen-256color-bce)
-        printf "\eP\e]%s\007\e\\" "$argv"
-    else
-        printf "\e]%s\e\\" "$argv"
-    end
 end
 
 # If fisher doesn't exist install it
@@ -91,13 +51,19 @@ if not functions -q fisher
     fish -c fisher
 end
 
-# If Tmux Package Manager doesn't exist install it
-if not test -d $HOME/.tmux/plugins/tpm
-    if set -q TMUX
-        git clone https://github.com/tmux-plugins/tpm $HOME/.tmux/plugins/tpm
-    end
-end
-
 # tabtab source for packages
 # uninstall by removing these lines
 [ -f ~/.config/tabtab/fish/__tabtab.fish ]; and . ~/.config/tabtab/fish/__tabtab.fish; or true
+
+# Add workmux completions
+if type -q workmux
+    workmux completions fish | source
+end
+
+# uv
+fish_add_path $HOME/.local/bin
+
+if status is-interactive
+    mise activate fish | source
+    atuin init fish | source
+end

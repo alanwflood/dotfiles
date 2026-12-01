@@ -1,41 +1,35 @@
 # Dotfiles
 
-See https://dev.to/writingcode/how-i-manage-my-dotfiles-using-gnu-stow-4l59
+Managed with [GNU Stow](https://dev.to/writingcode/how-i-manage-my-dotfiles-using-gnu-stow-4l59):
+each top-level folder is a "package" whose contents get symlinked into a target directory.
 
-## Using stow
+Run from the repo root. `-d .` is the dotfiles dir, `-t` is where the links go, and the last
+argument is the package name.
 
-Ideally you'll use `stow` to symlink each of these dirs to the correct location.
+## Setup
 
-For most folders you can symlink with `stow` using the following `stow -v -R -d [package to symlink] -t [location to symlink to] [dotfiles dir]`
-
-Else following below cd into the dotfiles repo and execute the following commands:
-
-### Neovim - Lazyvim config
-
-```
-stow -v -R -d ./lazyvim -t ~/.config/nvim .
+```sh
+./osx/setup.sh   # macOS: Homebrew, fish, dev tools, casks
 ```
 
-### Neovim - Custom config
+## Linking
 
-```
-stow -v -R -d ./neovim -t ~/.config/nvim .
-```
-
-### Alacritty
-
-```
-stow -v -R -d ./alacritty -t ~/.config/alacritty .
+```sh
+stow -v -R -d . -t ~/.config/fish   fish
+stow -v -R -d . -t ~/.config/nvim   lazy-neovim
+stow -v -R -d . -t ~/.config/zellij zellij
+stow -v -R -d . -t ~                git      # .gitconfig + .git.d
+stow -v -R -d . -t ~                ideavim  # .ideavimrc
 ```
 
-### Tmux
+`firefox/chrome/userChrome.css` goes in your Firefox profile's `chrome/` folder (see the
+comments in the file).
 
-```
-stow -v -R -d ./tmux -t ~ .
-```
+## Notes
 
-### Fish
-
-```
-stow -v -R -d ./fish -t ~/.config/fish .
-```
+- `neovim/` is the old packer-based config; `lazy-neovim/` is the live one.
+- Fish plugins are managed by [fisher](https://github.com/jorgebucaran/fisher) via
+  `fish/fish_plugins`. Fisher-generated files (`completions/`, `conf.d/`, `functions/`) are
+  git-ignored.
+- Work-only aliases live in `fish/aliases.gong.fish` (optional, sourced if present).
+- Never commit tokens. Use `gh auth` or `HOMEBREW_GITHUB_API_TOKEN` for private taps.

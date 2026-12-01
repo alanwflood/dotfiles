@@ -16,3 +16,4 @@ alias chrome='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome'
 
 alias addDockSpacer='defaults write com.apple.dock persistent-apps -array-add \'{tile-type="spacer-tile";}\'; killall Dock'
 
+fish_add_path /opt/homebrew/opt/curl/bin

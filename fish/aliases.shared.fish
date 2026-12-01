@@ -22,9 +22,6 @@ alias l="ls -lF"
 # List all files colorized in long format, including dot files
 alias la="ls -laF"
 
-# List only directories and get high as a kite
-alias lsd="ls -lF | grep --color=never '^d'"
-
 # go to project root
 alias root='cd (git rev-parse --git-dir)/..'
 
@@ -33,18 +30,18 @@ alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date
 
 # Weather me this
 function wth
-  curl "wttr.in/$argv"
+    curl "wttr.in/$argv"
 end
 
 # Weather me that
 function wth2
-  curl "v2.wttr.in/$argv"
+    curl "v2.wttr.in/$argv"
 end
 
 alias moon="curl wttr.in/moon"
 
 function cheat
-  curl "cheat.sh/$argv"
+    curl "cheat.sh/$argv"
 end
 
 alias btc="curl eur.rate.sx/btc@10d"
@@ -59,3 +56,7 @@ end
 abbr -a mc mkdir-cd
 
 alias gcb="git branch --show"
+
+abbr -a zz zellij
+
+abbr -a wmx workmux

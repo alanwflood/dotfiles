@@ -32,3 +32,6 @@ if has_agitator then
   map("n", "<leader>gb", agitator.git_blame_toggle, { desc = "Toggle blame view" })
   map("n", "<leader>gS", agitator.search_in_added, { desc = "Search in added lines" })
 end
+
+-- Escape in terminal works as expected
+vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { noremap = true })
