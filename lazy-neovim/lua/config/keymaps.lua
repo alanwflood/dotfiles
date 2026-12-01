@@ -2,20 +2,10 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 local map = vim.keymap.set
-local Util = require("lazyvim.util")
 
-local telescope_builtin = require("telescope.builtin")
-map("n", "<leader>s/", telescope_builtin.search_history, { desc = "Last searches" })
-
-local has_neogit, neogit = pcall(require, "neogit")
-if has_neogit then
-  map("n", "<leader>gg", function()
-    neogit.open({ cwd = Util.root() })
-  end, { desc = "Open Neogit (root)" })
-  map("n", "<leader>gG", function()
-    neogit.open()
-  end, { desc = "Open Neogit (cwd)" })
-end
+map("n", "<leader>s/", function()
+  require("telescope.builtin").search_history()
+end, { desc = "Last searches" })
 
 local has_gitsigns, gitsigns = pcall(require, "gitsigns")
 if has_gitsigns then
@@ -33,5 +23,5 @@ if has_agitator then
   map("n", "<leader>gS", agitator.search_in_added, { desc = "Search in added lines" })
 end
 
--- Escape in terminal works as expected
-vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { noremap = true })
+-- Double Escape leaves terminal mode; a single Esc still reaches the program (fzf, lazygit, ...)
+map("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Exit terminal mode" })

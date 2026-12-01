@@ -2,6 +2,21 @@
 name = "Alan Flood"
 email = "alanwflood.tech@gmail.com"
 
+[ui]
+# hunk.nvim for `jj split`, `jj squash -i`, `jj diffedit`. Accept: <leader><CR>, cancel: q.
+diff-editor = ["nvim", "-c", "HunkDiffEditor $left $right $output"]
+# 3-way diff in Neovim for `jj resolve`. Save and quit to accept, :cq to cancel.
+merge-editor = "nvimdiff"
+
+# jj's built-in vimdiff config, but for nvim (jj ships no nvim merge tool).
+[merge-tools.nvimdiff]
+program = "nvim"
+merge-args = [
+  "-d", "$output", "-M", "$left", "$base", "$right",
+  "-c", "wincmd J", "-c", "set modifiable", "-c", "set write",
+]
+merge-tool-edits-conflict-markers = true
+
 # fzf bookmark pickers. `|| true` makes Esc in fzf a clean exit.
 [aliases]
 bt = ["util", "exec", "--", 'sh', '-euc', '''

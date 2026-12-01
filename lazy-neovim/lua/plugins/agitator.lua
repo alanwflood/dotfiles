@@ -1,0 +1,5 @@
+return {
+  {
+    "emmanueltouzery/agitator.nvim",
+  },
+}

@@ -16,12 +16,8 @@ return {
               "neo-tree",
               "neo-tree-popup",
               "notify",
-              "NeogitStatus",
               "incline",
               "noice",
-              "Avante",
-              "AvanteSelectedFiles",
-              "AvanteInput",
             },
             -- if the buffer type is one of following, the window will be ignored
             buftype = { "terminal", "quickfix" },
