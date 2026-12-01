@@ -1,0 +1,36 @@
+[user]
+name = "Alan Flood"
+email = "alanwflood.tech@gmail.com"
+
+# fzf bookmark pickers. `|| true` makes Esc in fzf a clean exit.
+[aliases]
+bt = ["util", "exec", "--", 'sh', '-euc', '''
+  B=$(jj bookmark list --all -T 'name ++ "\n"' | sort | uniq | fzf || true)
+  if [ -n "$B" ]; then
+    jj b track --remote=origin "$B" > /dev/null
+    echo "Tracking: $B"
+    jj b l --tracked
+  fi
+''' ]
+bu = ["util", "exec", "--", 'sh', '-euc', '''
+  B=$(jj b l --tracked -T 'name ++ "\n"' | sort | uniq | fzf || true)
+  if [ -n "$B" ]; then
+    jj b untrack --remote=origin "$B" > /dev/null
+    echo "Untracked: $B"
+    jj b l --tracked
+  fi
+''' ]
+bf = ["util", "exec", "--", 'sh', '-euc', '''
+  B=$(jj b l --tracked -T 'name ++ "\n"' | sort | uniq | fzf || true)
+  if [ -n "$B" ]; then
+    jj b forget "$B" > /dev/null
+    echo "Forgot: $B"
+    jj b l --tracked
+  fi
+''' ]
+
+# Work repos: same idea as the includeIf "gitdir:" block in .gitconfig.
+[[--scope]]
+--when.repositories = ["~/develop"]
+[--scope.user]
+email = "alan.flood@gong.io"
