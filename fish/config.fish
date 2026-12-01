@@ -1,7 +1,7 @@
 set -Ux PAGER less
 set -Ux EDITOR nvim
 set -Ux VISUAL nvim
-set -x LANG en_UK.UTF-8
+set -x LANG en_GB.UTF-8
 
 set -Ux CLAUDE_CODE_SSE_PORT 12345
 set -Ux ENABLE_IDE_INTEGRATION true
