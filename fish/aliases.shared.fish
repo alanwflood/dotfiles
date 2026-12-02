@@ -36,12 +36,12 @@ alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date
 
 # Weather me this
 function wth
-    curl "wttr.in/$argv"
+    curl "wttr.in/$argv?m" # m = metric: °C and km/h
 end
 
 # Weather me that
 function wth2
-    curl "v2.wttr.in/$argv"
+    curl "v2.wttr.in/$argv?m" # m = metric: °C and km/h
 end
 
 alias moon="curl wttr.in/moon"
@@ -49,6 +49,18 @@ alias moon="curl wttr.in/moon"
 function cheat
     curl "cheat.sh/$argv"
 end
+
+# QR code in the terminal, generated locally: qr https://example.com
+function qr
+    qrencode -t ansiutf8 -- "$argv"
+end
+
+# Dictionary definition: define serendipity
+function define
+    curl "dict://dict.org/d:$argv[1]"
+end
+
+alias ipinfo='curl ipinfo.io'
 
 alias btc="curl eur.rate.sx/btc@10d"
 
