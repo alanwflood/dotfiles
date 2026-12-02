@@ -1,10 +1,10 @@
-set -Ux PAGER less
-set -Ux EDITOR nvim
-set -Ux VISUAL nvim
+set -gx PAGER less
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 set -x LANG en_GB.UTF-8
 
-set -Ux CLAUDE_CODE_SSE_PORT 12345
-set -Ux ENABLE_IDE_INTEGRATION true
+set -gx CLAUDE_CODE_SSE_PORT 12345
+set -gx ENABLE_IDE_INTEGRATION true
 
 # Source General Aliases
 source $HOME/.config/fish/aliases.shared.fish
@@ -21,34 +21,14 @@ end
 switch (uname)
     case Darwin # OSX
         source $HOME/.config/fish/aliases.mac.fish
-
-        set -gx ANDROID_HOME $HOME/Library/Android/sdk
-        set -gx PATH $PATH $ANDROID_HOME/emulator
-        set -gx PATH $PATH $ANDROID_HOME/tools
-        set -gx PATH $PATH $ANDROID_HOME/tools/bin
-        set -gx PATH $PATH $ANDROID_HOME/platform-tools
-        set -U fish_user_paths /opt/homebrew/bin $fish_user_paths
+        fish_add_path /opt/homebrew/bin
     case Linux
-        set -Ux BROWSER /usr/bin/firefox-developer-edition
-        source /usr/share/chruby/chruby.fish
-        source /usr/share/chruby/auto.fish
-
+        set -gx BROWSER /usr/bin/firefox-developer-edition
         source $HOME/.config/fish/aliases.linux.fish
-
-        # Setup Global NPM packages
-        set PATH "$HOME/.local/npm-global/bin:$PATH"
-        set -Ux npm_config_prefix $HOME/.local/npm-global
 end
 
 if type -q zoxide
     zoxide init fish | source
-end
-
-# If fisher doesn't exist install it
-if not functions -q fisher
-    set -q XDG_CONFIG_HOME; or set XDG_CONFIG_HOME $HOME/.config
-    curl https://git.io/fisher --create-dirs -sLo $XDG_CONFIG_HOME/fish/functions/fisher.fish
-    fish -c fisher
 end
 
 # tabtab source for packages
@@ -64,7 +44,7 @@ end
 fish_add_path $HOME/.local/bin
 
 if status is-interactive
-    mise activate fish | source
-    atuin init fish | source
-    starship init fish | source
+    type -q mise; and mise activate fish | source
+    type -q atuin; and atuin init fish | source
+    type -q starship; and starship init fish | source
 end

@@ -18,6 +18,8 @@ argument is the package name.
 stow -v -R -d . -t ~/.config/fish   fish
 stow -v -R -d . -t ~/.config/nvim   lazy-neovim
 stow -v -R -d . -t ~/.config/zellij zellij
+stow -v -R -d . -t ~/.config/jj     jj
+stow -v -R -d . -t ~/.config        starship # starship.toml
 stow -v -R -d . -t ~                git      # .gitconfig + .git.d
 stow -v -R -d . -t ~                ideavim  # .ideavimrc
 ```
@@ -30,6 +32,7 @@ comments in the file).
 - `neovim/` is the old packer-based config; `lazy-neovim/` is the live one.
 - Fish plugins are managed by [fisher](https://github.com/jorgebucaran/fisher) via
   `fish/fish_plugins`. Fisher-generated files (`completions/`, `conf.d/`, `functions/`) are
-  git-ignored.
+  git-ignored. After linking `fish`, install fisher and the plugins once (in fish):
+  `curl -sL --create-dirs -o ~/.config/fish/functions/fisher.fish https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish && fisher update`
 - Work-only aliases live in `fish/aliases.gong.fish` (optional, sourced if present).
 - Never commit tokens. Use `gh auth` or `HOMEBREW_GITHUB_API_TOKEN` for private taps.

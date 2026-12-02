@@ -1,14 +1,20 @@
-alias reload="source $HOME/.config/fish/config.fish"
+alias reload="exec fish"
 
 # Alias the date command
 alias tnow='date "+%T %d-%m-%Y"'
 alias tnowtime='date "+%T"'
 alias tnowdate='date "+%d-%m-%Y"'
 
-# time savers
-alias g="git"
-alias gco='git checkout'
+# jj
+abbr -a js 'jj st'
+abbr -a jl 'jj log'
+abbr -a jd 'jj diff'
+abbr -a jn 'jj new'
+abbr -a jdm 'jj describe -m'
+abbr -a jf 'jj git fetch'
+abbr -a jp 'jj git push'
 
+# time savers
 alias h="history"
 alias j="jobs"
 alias be="bundle exec"
@@ -23,7 +29,7 @@ alias l="ls -lF"
 alias la="ls -laF"
 
 # go to project root
-alias root='cd (git rev-parse --git-dir)/..'
+alias root='cd (jj root)'
 
 # Stopwatch
 alias timer='echo "Timer started. Stop with Ctrl-D." && date && time cat && date'
@@ -54,8 +60,6 @@ function mkdir-cd
     mkdir $argv && cd $argv
 end
 abbr -a mc mkdir-cd
-
-alias gcb="git branch --show"
 
 abbr -a zz zellij
 

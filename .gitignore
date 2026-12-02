@@ -7,6 +7,8 @@ fish/functions/
 fish/completions/
 fish/fish_variables
 fish/fishd.tmp*
+# work-only aliases, may hold secrets (jj snapshots untracked files automatically)
+fish/aliases.gong.fish
 
 # neovim
 neovim/plugin/packer_compiled.lua

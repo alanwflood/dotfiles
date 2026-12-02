@@ -19,6 +19,7 @@ function installCorePackages {
   brew tap bramstein/webfonttools
 
   CORE_PACKAGES=(
+    atuin
     bat
     coreutils
     cowsay
@@ -43,6 +44,7 @@ function installCorePackages {
     sfnt2woff
     sfnt2woff-zopfli
     speedtest_cli
+    starship
     stow
     tealdeer
     trash
@@ -50,6 +52,7 @@ function installCorePackages {
     wget
     woff2
     zellij
+    zoxide
   )
 
   brew install "${CORE_PACKAGES[@]}"
